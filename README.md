@@ -3,7 +3,7 @@
 > **Understand customers. Drive revenue.**
 > An end-to-end data analytics project: raw transaction data → SQL cleaning → Python RFM segmentation → interactive Power BI dashboard.
 
-![Home Page](images/home.png)
+![Home](https://github.com/user-attachments/assets/a3a9addb-edb2-4e81-bf9f-2f1cc5078346)
 
 ---
 
@@ -195,7 +195,7 @@ Avg Customer Value = DIVIDE([Total Revenue], [Total Customers])
 ### 1. Home Page
 Landing page with navigation to the two analysis pages and a glossary of the key metrics.
 
-![Home](<img width="1213" height="669" alt="image" src="https://github.com/user-attachments/assets/38b41386-2387-4888-9852-425568dabab0" />)
+![Home](https://github.com/user-attachments/assets/a3a9addb-edb2-4e81-bf9f-2f1cc5078346)
 
 ### 2. Business Overview
 Tracks customers and revenue performance.
@@ -204,7 +204,7 @@ Tracks customers and revenue performance.
 - Revenue Retention by Segment
 - Toggle between **Revenue** and **Customer** views
 
-![Business Overview](<img width="1207" height="668" alt="image" src="https://github.com/user-attachments/assets/be81a1ae-e37e-46bd-a988-cd5cd68e6614" />)
+![Business Overview](https://github.com/user-attachments/assets/bd20b46f-7cf0-4493-b46b-0ed66fa6e91c)
 
 ### 3. RFM Analysis
 A deeper look at customer behavior: Recency, Frequency and Monetary.
@@ -213,7 +213,7 @@ A deeper look at customer behavior: Recency, Frequency and Monetary.
 - Churned % by Month, Quarter and Year
 - Toggle between **Segment** and **Country** views
 
-![RFM Analysis](<img width="1206" height="668" alt="image" src="https://github.com/user-attachments/assets/a67dfbd6-5b7a-47f8-9cc5-3415def29e95" />)
+![RFM Analysis](https://github.com/user-attachments/assets/5e945912-ca2b-40a8-851b-e50b1fdd681a)
 
 ---
 

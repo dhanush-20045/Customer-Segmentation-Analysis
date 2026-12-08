@@ -122,6 +122,11 @@ Insights & recommendations
 ### Step 2: Database Setup and Import (SQL Server)
 - Created a database in SQL Server and imported the raw files into staging tables.
 - Checked row counts after import to confirm nothing was lost.
+- Combined the 2009-2010 and 2010-2011 tables with `UNION ALL`, adding a `SourceSheet` column to track the origin.
+- Standardized `InvoiceDate` using `TRY_CONVERT` with `COALESCE` to handle two date formats, and converted `Price` to `DECIMAL(10,2)`.
+- Validated the conversion by counting total rows and rows where dates or prices failed to parse.
+- Profiled the data for missing `Customer_ID`, zero or negative `Quantity`, missing descriptions and duplicate rows.
+- Removed exact duplicates using `ROW_NUMBER() OVER (PARTITION BY ...)` and saved the result as `dbo.RetailedCleaned`.
 
 ### Step 3: Combining and Cleaning the Data (SQL)
 Typical cleaning steps applied (edit to match your scripts):
@@ -136,6 +141,14 @@ Typical cleaning steps applied (edit to match your scripts):
 > Scripts: [`sql/`](sql/)
 
 ### Step 4: RFM Segmentation (Python)
+
+- Filtered out rows with missing `Customer_ID` and non-positive `Quantity` (returns and cancellations).
+- Set a snapshot date of 2011-12-10 to calculate Recency in days.
+- Calculated Frequency as the number of distinct invoices and Monetary as the sum of `Quantity × Price`.
+- Scored each measure from 1 to 5 using `pd.qcut` (Frequency is ranked first to handle ties).
+- Defined **churn** as no purchase in the 90 days before the snapshot date (`Recency > 90`).
+- Merged the RFM results back onto the transaction rows, added `Revenue` and `InvoiceMonth`, and exported the final dataset for Power BI.
+  
 - Connected Python to the cleaned data and loaded it with Pandas.
 - Calculated per customer:
   - **Recency:** days since the last purchase (relative to a reference date)
@@ -152,6 +165,15 @@ Typical cleaning steps applied (edit to match your scripts):
 | Needs Attention | Average recency and spend, low frequency |
 | New | Recent first purchases, low frequency so far |
 | Lost | Long inactive, low frequency and spend |
+
+| Segment | Rule |
+|---|---|
+| Champions | R ≥ 4, F ≥ 4, M ≥ 4 |
+| Loyal | R ≥ 3, F ≥ 3 (not Champions) |
+| At Risk | R ≤ 2, F ≥ 3 |
+| New | R ≥ 4, F ≤ 2 |
+| Needs Attention | R = 3, F ≤ 2 |
+| Lost | All remaining customers |
 
 - Created the **`IsChurned`** flag: [add your definition, for example "no purchase in the last X days"].
 - Exported the final dataset with R, F, M scores, segment and churn flag for Power BI.
